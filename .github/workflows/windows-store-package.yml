@@ -123,7 +123,7 @@ jobs:
           name: Yuraive-windows-${{ steps.version.outputs.release_version }}
           path: ${{ env.PACKAGE_OUTPUT }}/**/*.msixupload
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
 
   submit:
     name: Submit package to Microsoft Store
