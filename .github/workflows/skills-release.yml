@@ -122,16 +122,6 @@ jobs:
           fi
           node ai/scripts/validate-bundle.mjs skill extracted/yuraive-skill
 
-      - name: Upload release artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Yuraive-skill-${{ steps.version.outputs.version }}
-          path: |
-            artifacts/Yuraive-skill-${{ steps.version.outputs.version }}.zip
-            artifacts/Yuraive-skill-${{ steps.version.outputs.version }}.zip.sha256
-          if-no-files-found: error
-          retention-days: 90
-
       - name: Create GitHub Release
         shell: bash
         env:
